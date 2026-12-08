@@ -29,3 +29,17 @@ jobs:
           file: ./docker/nginx/Dockerfile
           push: true
           tags: abdelalitouil/sandbox:nginx
+      - name: Set up Kubeconfig
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.KUBECONFIG }}" > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+      - name: Deploy PHP Project
+        run: |
+          helm upgrade --install app ./helm \
+            --namespace default \
+            --create-namespace \
+            --set nginx.image.tag=${{ github.sha }} \
+            --set php.image.tag=${{ github.sha }} \
+            --wait
