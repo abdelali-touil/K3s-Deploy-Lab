@@ -16,7 +16,8 @@ jobs:
       - name: Build and Push PHP Docker image to registry
         uses: docker/build-push-action@v7
         with:
-          context: ./docker/php/
+          context: .
+          file: ./docker/php/Dockerfile
           push: true
           tags: abdelalitouil/sandbox:php
 
