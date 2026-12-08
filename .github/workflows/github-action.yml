@@ -25,6 +25,7 @@ jobs:
       - name: Build and Push Nginx Docker image to registry
         uses: docker/build-push-action@v7
         with:
-          context: ./docker/nginx/
+          context: .
+          file: ./docker/nginx/Dockerfile
           push: true
           tags: abdelalitouil/sandbox:nginx
