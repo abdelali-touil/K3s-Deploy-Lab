@@ -19,6 +19,7 @@ jobs:
           context: ./docker/php/
           push: true
           tags: abdelalitouil/sandbox:php
+
       - name: Build and Push Nginx Docker image to registry
         uses: docker/build-push-action@v7
         with:
