@@ -15,7 +15,7 @@ A small PHP application deployed to a K3s cluster with Docker, Helm, and GitHub 
 - Docker
 - Helm CLI for local chart validation (the workflow installs the latest Helm)
 - A running K3s cluster with Traefik enabled
-- A Docker Hub repository at `abdelalitouil/sandbox`
+- A Docker Hub repository, e.g. `abdelalitouil/sandbox`
 - A DNS name and a public IP address for the K3s server
 
 ## Deploy with GitHub Actions
@@ -63,15 +63,11 @@ The chart enables a Traefik Ingress for the hostname configured with the `DOMAIN
 
 - Application domain: `http://<DOMAIN_NAME>`
 
-To test without a custom domain, set `DOMAIN_NAME` to `<your-public-ip>.nip.io`.
-
 Create an A record with your DNS provider, pointing the hostname used by `DOMAIN_NAME` to your server's public IPv4 address:
 
 | Type | Name | Value |
 | --- | --- | --- |
 | A | `example.com` | `<your-public-ip>` |
-
-Allow inbound TCP traffic on port **80** in the server firewall and any cloud/network firewall. [nip.io](https://nip.io) resolves an IP-based hostname to the matching IP, so it can be used without creating a separate DNS record.
 
 To confirm the Ingress was created:
 
