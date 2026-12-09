@@ -39,9 +39,9 @@ Add these repository secrets under **Settings → Secrets and variables → Acti
 
 Add these repository variables under **Settings → Secrets and variables → Actions → Variables**:
 
-| Variable | Example | Purpose |
-| --- | --- | --- |
-| `DOMAIN_NAME` | `apptest.business-gestion.com` | Public hostname for the application |
+| Variable | Purpose |
+| --- | --- |
+| `DOMAIN_NAME` | Public hostname for the application |
 
 The GitHub-hosted runner must be able to reach the Kubernetes API endpoint in the kubeconfig. Restrict access to the API server; if it is private, use a self-hosted runner or an approved private connection.
 
@@ -63,11 +63,11 @@ The chart enables a Traefik Ingress for both the configured domain and an IP-bas
 
 - Application domain: `http://<DOMAIN_NAME>`
 
-Create an A record with your DNS provider, pointing the hostname used by `DOMAIN_NAME` to your server's public IPv4 address. For example, for `apptest.business-gestion.com`:
+Create an A record with your DNS provider, pointing the hostname used by `DOMAIN_NAME` to your server's public IPv4 address :
 
 | Type | Name | Value |
 | --- | --- | --- |
-| A | `apptest` | `<your-public-ip>` |
+| A | `example.com` | `<your-public-ip>` |
 
 Allow inbound TCP traffic on port **80** in the server firewall and any cloud/network firewall. The test hostname uses [nip.io](https://nip.io) to resolve the IP to a hostname, so it can be used without creating a separate DNS record.
 
@@ -79,15 +79,6 @@ kubectl get pods --namespace kube-system -l app.kubernetes.io/name=traefik
 ```
 
 The current chart is configured for HTTP only. HTTPS requires TLS configuration, such as cert-manager or a configured Traefik certificate resolver, and is not enabled by this workflow.
-
-## Build images locally
-
-Run these commands from the repository root:
-
-```sh
-docker build --file docker/php/Dockerfile --tag k3s-deploy-lab/php:local .
-docker build --file docker/nginx/Dockerfile --tag k3s-deploy-lab/nginx:local .
-```
 
 ## Validate the Helm chart locally
 
