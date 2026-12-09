@@ -88,11 +88,7 @@ ingress:
     # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"
   hosts:
-    - host: apptest.business-gestion.com
-      paths:
-        - path: /
-          pathType: Prefix
-    - host: 169.58.214.169.nip.io
+    - host: app.example.com
       paths:
         - path: /
           pathType: Prefix

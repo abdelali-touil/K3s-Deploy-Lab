@@ -37,6 +37,12 @@ Add these repository secrets under **Settings → Secrets and variables → Acti
 | `DOCKER_PASSWORD` | Docker Hub access token (recommended) |
 | `KUBECONFIG` | Kubeconfig contents for the target K3s cluster |
 
+Add these repository variables under **Settings → Secrets and variables → Actions → Variables**:
+
+| Variable | Example | Purpose |
+| --- | --- | --- |
+| `DOMAIN_NAME` | `apptest.business-gestion.com` | Public hostname for the application |
+
 The GitHub-hosted runner must be able to reach the Kubernetes API endpoint in the kubeconfig. Restrict access to the API server; if it is private, use a self-hosted runner or an approved private connection.
 
 The Helm chart references an image pull secret named `dockerhub`. If the Docker Hub repository is private, create that secret in the `default` namespace before deploying:
@@ -55,16 +61,15 @@ If the repository is public, you can instead remove `imagePullSecrets` from `hel
 
 The chart enables a Traefik Ingress for both the configured domain and an IP-based test hostname:
 
-- Application domain: <http://apptest.business-gestion.com>
-- Test URL: <http://169.58.214.169.nip.io>
+- Application domain: `http://<DOMAIN_NAME>`
 
-Create this DNS record with your DNS provider:
+Create an A record with your DNS provider, pointing the hostname used by `DOMAIN_NAME` to your server's public IPv4 address. For example, for `apptest.business-gestion.com`:
 
 | Type | Name | Value |
 | --- | --- | --- |
-| A | `apptest` | `169.58.214.169` |
+| A | `apptest` | `<your-public-ip>` |
 
-Allow inbound TCP traffic on port **80** in the server firewall and any cloud/network firewall. The test URL uses [nip.io](https://nip.io) to resolve the IP to a hostname, so it can be used without creating a separate DNS record.
+Allow inbound TCP traffic on port **80** in the server firewall and any cloud/network firewall. The test hostname uses [nip.io](https://nip.io) to resolve the IP to a hostname, so it can be used without creating a separate DNS record.
 
 To confirm the Ingress was created:
 

@@ -78,12 +78,15 @@ jobs:
       - name: Deploy Helm release
         env:
           KUBECONFIG: ${{ runner.temp }}/kubeconfig
+          DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
         run: |
+          test -n "$DOMAIN_NAME"
           helm upgrade --install app ./helm \
             --namespace default \
             --create-namespace \
             --set php.tag="php-${GITHUB_SHA}" \
             --set nginx.tag="nginx-${GITHUB_SHA}" \
+            --set-string "ingress.hosts[0].host=$DOMAIN_NAME" \
             --rollback-on-failure \
             --wait \
             --timeout 5m
