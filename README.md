@@ -59,17 +59,19 @@ If the repository is public, you can instead remove `imagePullSecrets` from `hel
 
 ## DNS and application URLs
 
-The chart enables a Traefik Ingress for both the configured domain and an IP-based test hostname:
+The chart enables a Traefik Ingress for the hostname configured with the `DOMAIN_NAME` repository variable:
 
 - Application domain: `http://<DOMAIN_NAME>`
 
-Create an A record with your DNS provider, pointing the hostname used by `DOMAIN_NAME` to your server's public IPv4 address :
+To test without a custom domain, set `DOMAIN_NAME` to `<your-public-ip>.nip.io`.
+
+Create an A record with your DNS provider, pointing the hostname used by `DOMAIN_NAME` to your server's public IPv4 address:
 
 | Type | Name | Value |
 | --- | --- | --- |
 | A | `example.com` | `<your-public-ip>` |
 
-Allow inbound TCP traffic on port **80** in the server firewall and any cloud/network firewall. The test hostname uses [nip.io](https://nip.io) to resolve the IP to a hostname, so it can be used without creating a separate DNS record.
+Allow inbound TCP traffic on port **80** in the server firewall and any cloud/network firewall. [nip.io](https://nip.io) resolves an IP-based hostname to the matching IP, so it can be used without creating a separate DNS record.
 
 To confirm the Ingress was created:
 

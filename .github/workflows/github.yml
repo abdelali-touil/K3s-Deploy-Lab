@@ -87,6 +87,8 @@ jobs:
             --set php.tag="php-${GITHUB_SHA}" \
             --set nginx.tag="nginx-${GITHUB_SHA}" \
             --set-string "ingress.hosts[0].host=$DOMAIN_NAME" \
+            --set-string "ingress.hosts[0].paths[0].path=/" \
+            --set-string "ingress.hosts[0].paths[0].pathType=Prefix" \
             --rollback-on-failure \
             --wait \
             --timeout 5m
