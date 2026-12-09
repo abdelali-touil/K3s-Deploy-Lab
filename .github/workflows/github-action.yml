@@ -29,15 +29,16 @@ jobs:
           file: ./docker/nginx/Dockerfile
           push: true
           tags: abdelalitouil/sandbox:nginx
+
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
       - name: Set up Kubeconfig
         run: |
           mkdir -p ~/.kube
           echo "${{ secrets.KUBECONFIG }}" > ~/.kube/config
           chmod 600 ~/.kube/config
 
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
       - name: Deploy PHP Project
         run: |
           helm upgrade --install app ./helm \
